@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171225">
+<title>المزوّر | لعبة كروت وتخمين</title>
+<style>
+:root{
+  --bg:#171225;--bg2:#24163d;--panel:rgba(255,255,255,.08);--panel2:rgba(255,255,255,.13);
+  --text:#fff8ec;--muted:#cfc3e6;--gold:#ffc94d;--pink:#ff5d8f;--mint:#42e6b0;--blue:#59b7ff;
+  --danger:#ff6b6b;--shadow:0 24px 70px rgba(0,0,0,.38);--radius:24px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{min-height:100%;background:var(--bg)}
+body{
+  margin:0;min-height:100dvh;color:var(--text);
+  font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(255,93,143,.30),transparent 34rem),
+    radial-gradient(circle at 90% 12%,rgba(89,183,255,.24),transparent 30rem),
+    radial-gradient(circle at 50% 110%,rgba(255,201,77,.20),transparent 34rem),
+    linear-gradient(160deg,var(--bg),var(--bg2) 58%,#120d20);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.shell{width:min(980px,100%);margin:0 auto;padding:18px 16px 42px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.02em}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,var(--gold),var(--pink));box-shadow:0 10px 28px rgba(255,93,143,.35);font-size:24px;transform:rotate(-4deg)}
+.brand small{display:block;color:var(--muted);font-weight:650;letter-spacing:0}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(0,0,0,.18);color:var(--muted);font-size:14px;font-weight:750}
+.hero{text-align:center;padding:20px 8px 8px}
+.eyebrow{color:var(--gold);font-weight:900;letter-spacing:.04em}
+h1{font-size:clamp(44px,11vw,82px);line-height:1.02;margin:8px 0 10px;letter-spacing:-.045em}
+h2{font-size:clamp(28px,6vw,44px);line-height:1.15;margin:0 0 10px;letter-spacing:-.03em}
+h3{margin:0 0 10px;font-size:20px}
+p{line-height:1.75}
+.lead{max-width:680px;margin:0 auto;color:var(--muted);font-size:18px}
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid rgba(255,255,255,.14);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(14px);padding:20px;margin:16px 0}
+.grid{display:grid;gap:14px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:680px){.grid.two,.grid.three{grid-template-columns:1fr}.panel{padding:16px;border-radius:20px}}
+label{display:block;font-weight:850;margin:0 0 8px}
+.hint{color:var(--muted);font-size:14px;line-height:1.65}
+input[type=text],textarea,select{
+  width:100%;border:1px solid rgba(255,255,255,.18);background:rgba(8,5,18,.42);color:var(--text);
+  border-radius:16px;padding:13px 14px;outline:none;transition:.18s;
+}
+textarea{min-height:118px;resize:vertical;line-height:1.7}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,201,77,.15)}
+input[type=range]{width:100%;accent-color:var(--gold);height:34px}
+.player-row{display:grid;grid-template-columns:42px 1fr 44px;gap:9px;align-items:center;margin:9px 0}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:950;color:#21122f;background:linear-gradient(135deg,var(--gold),#fff0b8)}
+.avatar.pink{background:linear-gradient(135deg,var(--pink),#ffb3c8)}.avatar.mint{background:linear-gradient(135deg,var(--mint),#b8ffe7)}.avatar.blue{background:linear-gradient(135deg,var(--blue),#bde6ff)}
+.icon-btn{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:var(--text);font-size:20px}
+.btn{
+  border:0;border-radius:17px;padding:14px 20px;font-weight:950;color:#25132f;
+  background:linear-gradient(135deg,var(--gold),#ff9f43);box-shadow:0 13px 30px rgba(255,159,67,.28);
+  transition:transform .15s,filter .15s,opacity .15s;display:inline-flex;justify-content:center;align-items:center;gap:9px;text-decoration:none
+}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:translateY(2px) scale(.99)}
+.btn:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+.btn.secondary{color:var(--text);background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.17);box-shadow:none}
+.btn.pink{color:white;background:linear-gradient(135deg,var(--pink),#b84dff);box-shadow:0 13px 30px rgba(255,93,143,.30)}
+.btn.mint{color:#06251b;background:linear-gradient(135deg,var(--mint),#9ff5d2);box-shadow:0 13px 30px rgba(66,230,176,.24)}
+.btn.full{width:100%}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:18px}.actions .btn{flex:1;min-width:170px}
+.segmented{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg{border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.18);color:var(--muted);border-radius:15px;padding:12px 8px;font-weight:900}
+.seg.active{color:#25132f;background:var(--gold);border-color:transparent}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(0,0,0,.20);border:1px solid rgba(255,255,255,.14);border-radius:17px;padding:9px}
+.stepper strong{font-size:26px;min-width:54px;text-align:center}
+.rules{display:grid;gap:10px;margin:14px 0}
+.rule{display:flex;gap:11px;align-items:flex-start;background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.10);padding:13px;border-radius:16px;line-height:1.65}
+.rule b{color:var(--gold)}
+.pass{min-height:62dvh;display:grid;place-items:center;text-align:center}
+.pass-card{width:min(620px,100%);padding:34px 22px}
+.big-icon{font-size:72px;line-height:1;margin-bottom:14px;filter:drop-shadow(0 16px 24px rgba(0,0,0,.35))}
+.secret-card{
+  position:relative;overflow:hidden;border-radius:28px;padding:30px 24px;min-height:270px;display:grid;place-items:center;text-align:center;
+  background:linear-gradient(145deg,#fff6df,#ffd98a 52%,#ffad69);color:#2a1735;box-shadow:0 28px 60px rgba(0,0,0,.35);transform:rotate(-1deg)
+}
+.secret-card:before,.secret-card:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.34)}
+.secret-card:before{top:-95px;left:-65px}.secret-card:after{bottom:-105px;right:-55px}
+.secret-card>*{position:relative;z-index:1}
+.secret-card .kind{font-weight:950;color:#8a3b12;letter-spacing:.03em}
+.secret-card .challenge{font-size:clamp(27px,6vw,42px);font-weight:950;line-height:1.45;margin:14px 0}
+.forger-card{background:linear-gradient(145deg,#ffe1ec,#ff9fbe 48%,#b84dff);color:#2c1038}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:18px 0}
+.game-card{
+  min-height:190px;border-radius:23px;padding:18px;text-align:right;color:#2a1735;position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#fff8e7,#ffe2a1);box-shadow:0 18px 38px rgba(0,0,0,.26);border:3px solid transparent;transition:.18s
+}
+.game-card:nth-child(3n+2){background:linear-gradient(150deg,#e8f7ff,#a9dcff)}
+.game-card:nth-child(3n){background:linear-gradient(150deg,#ffe7f0,#ffb7ce)}
+button.game-card{width:100%;cursor:pointer}
+button.game-card:hover{transform:translateY(-3px) rotate(-.4deg)}
+.game-card.selected{border-color:var(--mint);outline:4px solid rgba(66,230,176,.25);transform:translateY(-4px)}
+.game-card.forged{border-color:var(--pink);outline:4px solid rgba(255,93,143,.22)}
+.card-num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#2a1735;color:white;font-weight:950;margin-bottom:16px}
+.card-text{font-size:21px;font-weight:900;line-height:1.65}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 10px;background:rgba(42,23,53,.12);font-size:13px;font-weight:950;margin-top:14px}
+.badge.bad{background:rgba(255,70,100,.18);color:#8f1230}.badge.good{background:rgba(20,160,110,.16);color:#075c40}
+.vote-list{display:grid;gap:10px;margin:16px 0}
+.vote-option{width:100%;display:flex;align-items:center;gap:12px;text-align:right;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.08);color:var(--text);border-radius:17px;padding:13px;font-weight:900;transition:.16s}
+.vote-option:hover{background:rgba(255,255,255,.13)}.vote-option.selected{border-color:var(--mint);background:rgba(66,230,176,.16);box-shadow:0 0 0 3px rgba(66,230,176,.13)}
+.vote-option .check{margin-inline-start:auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid rgba(255,255,255,.28)}
+.vote-option.selected .check{background:var(--mint);color:#06251b;border-color:transparent}
+.progress{height:10px;background:rgba(255,255,255,.12);border-radius:999px;overflow:hidden;margin:14px 0}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--gold),var(--pink));border-radius:999px;transition:width .3s}
+.timer{font-size:54px;font-weight:950;text-align:center;letter-spacing:.02em;margin:8px 0}
+.result-row{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+.result-row:last-child{border-bottom:0}
+.status{font-weight:950;border-radius:999px;padding:7px 11px;white-space:nowrap}
+.status.execute{background:rgba(255,107,107,.18);color:#ffb1b1}.status.exempt{background:rgba(66,230,176,.17);color:#9ff5d2}
+.score{color:var(--gold);font-weight:950}
+.notice{border-radius:17px;padding:14px 16px;line-height:1.7;background:rgba(89,183,255,.14);border:1px solid rgba(89,183,255,.28)}
+.notice.warn{background:rgba(255,201,77,.14);border-color:rgba(255,201,77,.32)}
+.notice.bad{background:rgba(255,107,107,.14);border-color:rgba(255,107,107,.32)}
+.center{text-align:center}.muted{color:var(--muted)}.gold{color:var(--gold)}.pink-text{color:#ff9fbe}.mint-text{color:var(--mint)}
+.footer{text-align:center;color:rgba(255,248,236,.55);font-size:13px;margin-top:26px}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confetti i{position:absolute;top:-20px;width:9px;height:16px;border-radius:3px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110dvh) rotate(720deg);opacity:.15}}
+@media(max-width:520px){
+  .shell{padding-inline:12px}.topbar{align-items:flex-start}.pill{display:none}
+  .actions .btn{min-width:100%}.result-row{grid-template-columns:44px 1fr}.status{grid-column:2;justify-self:start}
+  .secret-card{min-height:240px;padding:24px 18px}.cards{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="shell">
+  <div class="topbar">
+    <div class="brand"><div class="brand-mark">🃏</div><div>المزوّر<small>لعبة كروت وتخمين</small></div></div>
+    <div class="pill" id="roundPill">جهّز اللاعبين وابدأ</div>
+  </div>
+  <div id="app"></div>
+  <div class="footer">تلعب على جهاز واحد بتمرير الجوال بين اللاعبين • لا تُحفظ أسماء اللاعبين خارج جهازك</div>
+</main>
+
+<script src="cards.js"></script>
+<script>
+"use strict";
+
+const app = document.getElementById("app");
+const roundPill = document.getElementById("roundPill");
+const saved = loadSaved();
+
+let setup = {
+  names: saved.names?.length >= 3 ? saved.names : ["حيدر", "لاعب ٢", "لاعب ٣", "لاعب ٤"],
+  forgers: saved.forgers || 1,
+  threshold: saved.threshold || 50,
+  deck: saved.deck || "funny"
+};
+let scores = {};
+let round = 0;
+let usedCards = new Set();
+let game = null;
+let timerId = null;
+let timerLeft = 90;
+
+function loadSaved(){
+  try{return JSON.parse(localStorage.getItem("al-muzawwir-setup") || "{}")}catch{return{}}
+}
+function saveSetup(){
+  try{localStorage.setItem("al-muzawwir-setup", JSON.stringify(setup))}catch{}
+}
+function esc(s){
+  return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  return a;
+}
+function avatarClass(i){return ["","pink","mint","blue"][i%4]}
+function initial(name){return esc([...name.trim()][0] || "؟")}
+function setPill(text){roundPill.textContent=text}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+
+function renderSetup(){
+  stopTimer(); game=null; setPill("جهّز اللاعبين وابدأ");
+  const maxForgers=Math.max(1, Math.floor((setup.names.length-1)/2));
+  setup.forgers=Math.min(setup.forgers,maxForgers);
+  app.innerHTML=`
+    <section class="hero">
+      <div class="eyebrow">واحد منكم يكتب الكرت… والباقي يكشفونه</div>
+      <h1>المزوّر 🃏</h1>
+      <p class="lead">كروت تحدّي جاهزة، لكن بينها كرت كتبه لاعب سرّيًا. خمّنوا الكرت المزوّر، ثم اكشفوا كاتبه قبل ما يهرب من العقوبة.</p>
+    </section>
+
+    <section class="panel">
+      <h2>اللاعبون</h2>
+      <p class="hint">من ٣ إلى ١٢ لاعبًا. اللعبة على جهاز واحد، وكل لاعب يشوف دوره سرّيًا ثم يمرر الجوال.</p>
+      <div id="players">
+        ${setup.names.map((name,i)=>`
+          <div class="player-row">
+            <div class="avatar ${avatarClass(i)}">${initial(name)}</div>
+            <input type="text" data-player="${i}" value="${esc(name)}" maxlength="24" aria-label="اسم اللاعب ${i+1}">
+            <button class="icon-btn" data-remove="${i}" ${setup.names.length<=3?"disabled":""} aria-label="حذف اللاعب">×</button>
+          </div>`).join("")}
+      </div>
+      <div class="actions">
+        <button class="btn secondary" id="addPlayer" ${setup.names.length>=12?"disabled":""}>＋ إضافة لاعب</button>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="panel">
+        <label>عدد المزوّرين</label>
+        <div class="stepper">
+          <button class="icon-btn" id="forgersMinus">−</button>
+          <strong>${setup.forgers}</strong>
+          <button class="icon-btn" id="forgersPlus" ${setup.forgers>=maxForgers?"disabled":""}>＋</button>
+        </div>
+        <p class="hint">كل مزوّر يكتب كرتًا واحدًا بدل كرته الأصلي.</p>
+      </div>
+      <div class="panel">
+        <label for="threshold">نسبة كشف المزوّر: <span class="gold" id="thresholdValue">${setup.threshold}٪</span></label>
+        <input id="threshold" type="range" min="10" max="100" step="5" value="${setup.threshold}">
+        <p class="hint">إذا صوّتت هذه النسبة أو أكثر على الكاتب الصحيح، ينفّذ عقوبة كرته الأصلي.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label>نوع الكروت الجاهزة</label>
+      <div class="segmented">
+        ${[["light","خفيفة 🌿"],["funny","ضحك 😂"],["challenge","تحدّي 🔥"]].map(([v,t])=>`
+          <button class="seg ${setup.deck===v?"active":""}" data-deck="${v}">${t}</button>`).join("")}
+      </div>
+      <div class="rules">
+        <div class="rule"><b>١</b><span>كل لاعب يقرأ كرته سرّيًا. المزوّر يستبدل كرته بتحدٍّ يكتبه بنفسه.</span></div>
+        <div class="rule"><b>٢</b><span>تُعرض الكروت مخلوطة، وكل لاعب يصوّت سرّيًا على الكرت أو الكروت المزوّرة.</span></div>
+        <div class="rule"><b>٣</b><span>يُكشف الكرت المزوّر، ثم يصوّت الجميع على كاتبه. الإعفاء يحتاج معرفة الكرت والكاتب معًا.</span></div>
+      </div>
+      <div id="setupError"></div>
+      <button class="btn pink full" id="startGame" style="font-size:20px">ابدأ الجولة الأولى 🦅</button>
+    </section>`;
+
+  document.querySelectorAll("[data-player]").forEach(input=>{
+    input.addEventListener("input",e=>{
+      setup.names[Number(e.target.dataset.player)]=e.target.value;
+      saveSetup();
+    });
+  });
+  document.querySelectorAll("[data-remove]").forEach(btn=>btn.onclick=()=>{
+    setup.names.splice(Number(btn.dataset.remove),1);saveSetup();renderSetup();
+  });
+  document.getElementById("addPlayer").onclick=()=>{
+    setup.names.push(`لاعب ${setup.names.length+1}`);saveSetup();renderSetup();
+  };
+  document.getElementById("forgersMinus").onclick=()=>{setup.forgers=Math.max(1,setup.forgers-1);saveSetup();renderSetup()};
+  document.getElementById("forgersPlus").onclick=()=>{setup.forgers=Math.min(maxForgers,setup.forgers+1);saveSetup();renderSetup()};
+  const threshold=document.getElementById("threshold");
+  threshold.oninput=()=>{
+    setup.threshold=Number(threshold.value);
+    document.getElementById("thresholdValue").textContent=`${setup.threshold}٪`;
+    saveSetup();
+  };
+  document.querySelectorAll("[data-deck]").forEach(btn=>btn.onclick=()=>{
+    setup.deck=btn.dataset.deck;saveSetup();renderSetup();
+  });
+  document.getElementById("startGame").onclick=()=>{
+    const names=setup.names.map(n=>n.trim());
+    const err=document.getElementById("setupError");
+    if(names.some(n=>!n)){err.innerHTML=`<div class="notice bad">اكتب اسمًا لكل لاعب أولًا.</div>`;return}
+    if(new Set(names.map(n=>n.toLocaleLowerCase("ar"))).size!==names.length){
+      err.innerHTML=`<div class="notice bad">الأسماء لازم تكون مختلفة عشان ما تلخبط التصويت.</div>`;return;
+    }
+    setup.names=names;saveSetup();
+    scores=Object.fromEntries(names.map(n=>[n,0]));
+    round=0;usedCards=new Set();
+    startRound();
+  };
+}
+
+function drawCards(count){
+  let pool=DECKS[setup.deck].filter(c=>!usedCards.has(c));
+  if(pool.length<count){usedCards=new Set();pool=[...DECKS[setup.deck]]}
+  const drawn=shuffle(pool).slice(0,count);
+  drawn.forEach(c=>usedCards.add(c));
+  return drawn;
+}
+
+function startRound(){
+  stopTimer();round++;
+  const names=[...setup.names];
+  const forgerIndexes=new Set(shuffle(names.map((_,i)=>i)).slice(0,setup.forgers));
+  const originals=drawCards(names.length);
+  game={
+    names,
+    players:names.map((name,i)=>({
+      index:i,name,isForger:forgerIndexes.has(i),originalCard:originals[i],finalCard:originals[i],
+      cardVotes:[],authorVotes:{}
+    })),
+    displayCards:[],
+    phaseIndex:0,
+    cardVoteIndex:0,
+    authorCardPos:0,
+    authorVoterIndex:0,
+    authorVotesByCard:{}
+  };
+  setPill(`الجولة ${round} • ${setup.forgers} مزوّر`);
+  renderPass(0,"deal");
+}
+
+function renderPass(playerIndex,next,extra=""){
+  const p=game.players[playerIndex];
+  app.innerHTML=`
+    <section class="pass">
+      <div class="panel pass-card">
+        <div class="big-icon">🤫</div>
+        <div class="eyebrow">مرّروا الجوال إلى</div>
+        <h2>${esc(p.name)}</h2>
+        <p class="muted">${extra || "لا تخلي أحد يشوف الشاشة. إذا صار الجوال عندك، اضغط الزر."}</p>
+        <button class="btn pink full" id="readyBtn">أنا ${esc(p.name)}، جاهز</button>
+      </div>
+    </section>`;
+  document.getElementById("readyBtn").onclick=()=>{
+    if(next==="deal") renderDeal(playerIndex);
+    else if(next==="cardVote") renderCardVote(playerIndex);
+    else if(next==="authorVote") renderAuthorVote();
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderDeal(i){
+  const p=game.players[i];
+  if(!p.isForger){
+    app.innerHTML=`
+      <section class="panel">
+        <div class="center"><div class="eyebrow">كرتك سرّي يا ${esc(p.name)}</div><h2>اقرأه واحفظه</h2></div>
+        <div class="secret-card"><div><div class="kind">كرت من اللعبة</div><div class="challenge">${esc(p.originalCard)}</div><div>إذا أخطأت في التخمين، هذا اللي بتنفّذه.</div></div></div>
+        <button class="btn full" id="doneDeal">حفظته، مرّر الجوال</button>
+      </section>`;
+  }else{
+    app.innerHTML=`
+      <section class="panel">
+        <div class="center"><div class="eyebrow pink-text">أنت المزوّر يا ${esc(p.name)} 😈</div><h2>اكتب كرتًا يندمج مع كروت اللعبة</h2></div>
+        <div class="secret-card forger-card"><div><div class="kind">كرتك الأصلي — عقوبتك إذا انكشفت</div><div class="challenge">${esc(p.originalCard)}</div><div>اكتب تحدّيًا بنفس الأسلوب تقريبًا عشان ما تنفضح.</div></div></div>
+        <div style="height:16px"></div>
+        <label for="forgedText">كرتك المزوّر</label>
+        <textarea id="forgedText" maxlength="180" placeholder="مثال: قلّد صوت… أو سوِّ…"></textarea>
+        <div class="hint"><span id="charCount">0</span>/180 حرفًا. خلّه واضحًا وقابلًا للتنفيذ وآمنًا.</div>
+        <div id="forgeError"></div>
+        <div class="actions">
+          <button class="btn secondary" id="inspireBtn">عطني فكرة</button>
+          <button class="btn pink" id="doneDeal">ثبّت الكرت ومرّر الجوال</button>
+        </div>
+      </section>`;
+    const ta=document.getElementById("forgedText");
+    ta.oninput=()=>document.getElementById("charCount").textContent=ta.value.length;
+    document.getElementById("inspireBtn").onclick=()=>{
+      const ideas=shuffle(FORGER_IDEAS.filter(c=>c!==ta.value.trim()));
+      ta.value=ideas[0];ta.dispatchEvent(new Event("input"));ta.focus();
+    };
+  }
+  document.getElementById("doneDeal").onclick=()=>{
+    if(p.isForger){
+      const text=document.getElementById("forgedText").value.trim();
+      if(text.length<8){
+        document.getElementById("forgeError").innerHTML=`<div class="notice bad" style="margin-top:12px">اكتب تحدّيًا أوضح، ثمانية أحرف على الأقل.</div>`;
+        return;
+      }
+      p.finalCard=text;
+    }
+    if(i+1<game.players.length) renderPass(i+1,"deal");
+    else{
+      game.displayCards=shuffle(game.players.map(p=>({ownerIndex:p.index,text:p.finalCard,isForged:p.isForger})));
+      renderDiscussion();
+    }
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function cardsGrid(selectable=false,selected=new Set(),reveal=false){
+  return `<div class="cards">${game.displayCards.map((card,i)=>{
+    const inner=`
+      <span class="card-num">${i+1}</span>
+      <div class="card-text">${esc(card.text)}</div>
+      ${reveal?`<span class="badge ${card.isForged?"bad":"good"}">${card.isForged?"كرت مزوّر 😈":"كرت من اللعبة"}</span>`:""}
+      ${selectable?`<span class="badge">${selected.has(i)?"✓ مختار":"اضغط للاختيار"}</span>`:""}`;
+    return selectable
+      ? `<button class="game-card ${selected.has(i)?"selected":""}" data-card="${i}">${inner}</button>`
+      : `<article class="game-card ${reveal&&card.isForged?"forged":""}">${inner}</article>`;
+  }).join("")}</div>`;
+}
+
+function renderDiscussion(){
+  timerLeft=90;
+  app.innerHTML=`
+    <section class="panel">
+      <div class="center">
+        <div class="eyebrow">الجولة ${round}</div>
+        <h2>هذي كل الكروت… واحد${setup.forgers>1?" أو أكثر":""} منها مزوّر</h2>
+        <p class="muted">اقرأوها بصوت عالٍ وتناقشوا. لا تقولون وش كرتكم، وحاولوا تلقطون الأسلوب المختلف.</p>
+      </div>
+      ${cardsGrid(false)}
+      <div class="notice center">
+        مؤقّت نقاش اختياري
+        <div class="timer" id="timerText">١:٣٠</div>
+        <div class="actions" style="margin-top:8px">
+          <button class="btn secondary" id="timerBtn">ابدأ المؤقّت</button>
+          <button class="btn secondary" id="timerReset">تصفير</button>
+        </div>
+      </div>
+      <button class="btn pink full" id="startVotes" style="margin-top:16px">خلصنا النقاش، نبدأ التصويت السرّي</button>
+    </section>`;
+  const timerText=document.getElementById("timerText");
+  const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+  timerText.textContent=fmt(timerLeft);
+  document.getElementById("timerBtn").onclick=e=>{
+    if(timerId){stopTimer();e.target.textContent="كمّل المؤقّت";return}
+    e.target.textContent="إيقاف مؤقت";
+    timerId=setInterval(()=>{
+      timerLeft=Math.max(0,timerLeft-1);timerText.textContent=fmt(timerLeft);
+      if(timerLeft===0){stopTimer();e.target.textContent="انتهى الوقت ⏰";navigator.vibrate?.(250)}
+    },1000);
+  };
+  document.getElementById("timerReset").onclick=()=>{stopTimer();timerLeft=90;timerText.textContent=fmt(timerLeft);document.getElementById("timerBtn").textContent="ابدأ المؤقّت"};
+  document.getElementById("startVotes").onclick=()=>{stopTimer();renderPass(0,"cardVote","صوّت سرّيًا على الكرت اللي تشك إنه مزوّر.")};
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderCardVote(i){
+  const p=game.players[i];
+  const selected=new Set();
+  const draw=()=>{
+    app.innerHTML=`
+      <section class="panel">
+        <div class="eyebrow">تصويت ${esc(p.name)} السرّي</div>
+        <h2>اختر ${setup.forgers===1?"الكرت المزوّر":`${setup.forgers} كروت مزوّرة`}</h2>
+        <p class="muted">اخترت <b class="gold">${selected.size}</b> من ${setup.forgers}. تقدر تختار كرتك إذا ودّك تموّه.</p>
+        <div class="progress"><div style="width:${(i/game.players.length)*100}%"></div></div>
+        ${cardsGrid(true,selected)}
+        <button class="btn pink full" id="submitCardVote" ${selected.size!==setup.forgers?"disabled":""}>ثبّت تصويتي ومرّر الجوال</button>
+      </section>`;
+    document.querySelectorAll("[data-card]").forEach(btn=>btn.onclick=()=>{
+      const idx=Number(btn.dataset.card);
+      if(selected.has(idx))selected.delete(idx);
+      else if(selected.size<setup.forgers)selected.add(idx);
+      else if(setup.forgers===1){selected.clear();selected.add(idx)}
+      draw();
+    });
+    document.getElementById("submitCardVote").onclick=()=>{
+      p.cardVotes=[...selected];
+      if(i+1<game.players.length)renderPass(i+1,"cardVote","صوّت سرّيًا على الكرت اللي تشك إنه مزوّر.");
+      else renderForgedReveal();
+    };
+  };
+  draw();window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderForgedReveal(){
+  const forged=game.displayCards.map((c,i)=>({...c,displayIndex:i})).filter(c=>c.isForged);
+  app.innerHTML=`
+    <section class="panel">
+      <div class="center">
+        <div class="big-icon">😈</div>
+        <div class="eyebrow pink-text">انكشف التزوير… بس مو الكاتب</div>
+        <h2>${forged.length===1?"هذا هو الكرت المزوّر":"هذي هي الكروت المزوّرة"}</h2>
+        <p class="muted">الحين كل كرت له تصويت مستقل: من كتبه؟ إذا وصلت أصوات الكاتب الصحيح إلى ${setup.threshold}٪ أو أكثر، ينفّذ عقوبة كرته الأصلي.</p>
+      </div>
+      ${cardsGrid(false,new Set(),true)}
+      <button class="btn pink full" id="startAuthorVotes">نبدأ تخمين الكاتب</button>
+    </section>`;
+  document.getElementById("startAuthorVotes").onclick=()=>{
+    game.authorCardPos=0;game.authorVoterIndex=0;game.authorVotesByCard={};
+    nextAuthorVoter();
+  };
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function forgedCards(){
+  return game.displayCards.map((c,i)=>({...c,displayIndex:i})).filter(c=>c.isForged);
+}
+function nextAuthorVoter(){
+  const forged=forgedCards();
+  if(game.authorCardPos>=forged.length){renderResults();return}
+  const card=forged[game.authorCardPos];
+  while(game.authorVoterIndex<game.players.length && game.players[game.authorVoterIndex].index===card.ownerIndex){
+    game.authorVoterIndex++;
+  }
+  if(game.authorVoterIndex>=game.players.length){
+    game.authorCardPos++;game.authorVoterIndex=0;nextAuthorVoter();return;
+  }
+  renderPass(game.authorVoterIndex,"authorVote",`خمّن سرّيًا من كتب الكرت المزوّر رقم ${card.displayIndex+1}.`);
+}
+
+function renderAuthorVote(){
+  const forged=forgedCards();
+  const card=forged[game.authorCardPos];
+  const voter=game.players[game.authorVoterIndex];
+  let chosen=null;
+  const draw=()=>{
+    app.innerHTML=`
+      <section class="panel">
+        <div class="eyebrow">تصويت ${esc(voter.name)} السرّي</div>
+        <h2>من كتب هذا الكرت؟</h2>
+        <div class="secret-card forger-card" style="min-height:190px"><div><div class="kind">الكرت المزوّر رقم ${card.displayIndex+1}</div><div class="challenge">${esc(card.text)}</div></div></div>
+        <div class="vote-list">
+          ${game.players.map((p,i)=>`
+            <button class="vote-option ${chosen===p.index?"selected":""}" data-author="${p.index}">
+              <span class="avatar ${avatarClass(i)}">${initial(p.name)}</span><span>${esc(p.name)}</span><span class="check">${chosen===p.index?"✓":""}</span>
+            </button>`).join("")}
+        </div>
+        <button class="btn pink full" id="submitAuthorVote" ${chosen===null?"disabled":""}>ثبّت تصويتي ومرّر الجوال</button>
+      </section>`;
+    document.querySelectorAll("[data-author]").forEach(btn=>btn.onclick=()=>{chosen=Number(btn.dataset.author);draw()});
+    document.getElementById("submitAuthorVote").onclick=()=>{
+      if(!game.authorVotesByCard[card.displayIndex])game.authorVotesByCard[card.displayIndex]={};
+      game.authorVotesByCard[card.displayIndex][voter.index]=chosen;
+      voter.authorVotes[card.displayIndex]=chosen;
+      game.authorVoterIndex++;
+      nextAuthorVoter();
+    };
+  };
+  draw();window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function calculateResults(){
+  const forged=forgedCards();
+  const forgedIndexes=new Set(forged.map(c=>c.displayIndex));
+  const authorOutcome={};
+  forged.forEach(card=>{
+    const votes=Object.values(game.authorVotesByCard[card.displayIndex]||{});
+    const correct=votes.filter(v=>v===card.ownerIndex).length;
+    const eligible=game.players.length-1;
+    const needed=Math.ceil(eligible*setup.threshold/100);
+    authorOutcome[card.ownerIndex]={correct,eligible,needed,caught:correct>=needed,card};
+  });
+
+  return game.players.map(p=>{
+    const selected=new Set(p.cardVotes);
+    const guessedCards = selected.size===forgedIndexes.size && [...selected].every(i=>forgedIndexes.has(i));
+    const guessedAuthors = forged.every(card=>p.authorVotes[card.displayIndex]===card.ownerIndex);
+    let execute=false,reason="",points=0;
+    if(p.isForger){
+      const outcome=authorOutcome[p.index];
+      execute=outcome.caught;
+      reason=execute
+        ? `انكشف: ${outcome.correct} من ${outcome.eligible} صوّتوا عليه، والمطلوب ${outcome.needed}.`
+        : `هرب: ${outcome.correct} من ${outcome.eligible} فقط صوّتوا عليه، والمطلوب ${outcome.needed}.`;
+      points=execute?0:3;
+    }else{
+      execute=!(guessedCards&&guessedAuthors);
+      if(!execute)reason="عرف الكرت المزوّر وكاتبه، فهو معفى.";
+      else if(!guessedCards&&!guessedAuthors)reason="ما عرف الكرت المزوّر ولا كاتبه.";
+      else if(!guessedCards)reason="عرف الكاتب، لكنه أخطأ في الكرت المزوّر.";
+      else reason="عرف الكرت المزوّر، لكنه ما عرف كاتبه.";
+      points=(guessedCards?2:0)+forged.filter(card=>p.authorVotes[card.displayIndex]===card.ownerIndex).length;
+    }
+    scores[p.name]=(scores[p.name]||0)+points;
+    return {...p,guessedCards,guessedAuthors,execute,reason,points,authorOutcome:authorOutcome[p.index]};
+  });
+}
+
+function renderResults(){
+  const results=calculateResults();
+  const forged=forgedCards();
+  setPill(`انتهت الجولة ${round}`);
+  app.innerHTML=`
+    <section class="panel">
+      <div class="center">
+        <div class="big-icon">🏆</div>
+        <div class="eyebrow">نتيجة الجولة ${round}</div>
+        <h2>من ينفّذ ومن يفلت؟</h2>
+        <p class="muted">المزوّر: <b class="pink-text">${forged.map(c=>esc(game.players[c.ownerIndex].name)).join("، ")}</b></p>
+      </div>
+      <div>
+        ${results.map((p,i)=>`
+          <div class="result-row">
+            <div class="avatar ${avatarClass(i)}">${initial(p.name)}</div>
+            <div>
+              <b>${esc(p.name)} ${p.isForger?"😈":""}</b>
+              <span class="score"> +${p.points} نقطة</span>
+              <div class="muted" style="line-height:1.6">${esc(p.reason)}</div>
+              <div style="line-height:1.65;margin-top:4px"><b>${p.execute?"العقوبة:":"كرته:"}</b> ${esc(p.originalCard)}</div>
+            </div>
+            <span class="status ${p.execute?"execute":"exempt"}">${p.execute?"ينفّذ":"معفى"}</span>
+          </div>`).join("")}
+      </div>
+    </section>
+
+    <section class="panel">
+      <h3>النقاط حتى الآن</h3>
+      ${[...game.players].sort((a,b)=>(scores[b.name]||0)-(scores[a.name]||0)).map((p,i)=>`
+        <div class="result-row">
+          <div class="avatar ${avatarClass(p.index)}">${i+1}</div>
+          <div><b>${esc(p.name)}</b></div>
+          <span class="score">${scores[p.name]||0} نقطة</span>
+        </div>`).join("")}
+      <div class="actions">
+        <button class="btn secondary" id="changeSetup">تغيير اللاعبين والإعدادات</button>
+        <button class="btn pink" id="nextRound">جولة جديدة 🃏</button>
+      </div>
+    </section>`;
+  document.getElementById("nextRound").onclick=startRound;
+  document.getElementById("changeSetup").onclick=renderSetup;
+  confetti();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function confetti(){
+  const wrap=document.createElement("div");wrap.className="confetti";
+  const colors=["#ffc94d","#ff5d8f","#42e6b0","#59b7ff","#b84dff"];
+  for(let i=0;i<70;i++){
+    const piece=document.createElement("i");
+    piece.style.left=Math.random()*100+"vw";
+    piece.style.background=colors[i%colors.length];
+    piece.style.animationDuration=(2.2+Math.random()*2.2)+"s";
+    piece.style.animationDelay=(Math.random()*.7)+"s";
+    piece.style.transform=`rotate(${Math.random()*180}deg)`;
+    wrap.appendChild(piece);
+  }
+  document.body.appendChild(wrap);
+  setTimeout(()=>wrap.remove(),5200);
+}
+
+renderSetup();
+</script>
+</body>
+</html>
