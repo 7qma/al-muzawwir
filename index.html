@@ -147,7 +147,7 @@ const roundPill = document.getElementById("roundPill");
 const saved = loadSaved();
 
 let setup = {
-  names: saved.names?.length >= 3 ? saved.names : ["لاعب 1", "لاعب 2", "لاعب 3", "لاعب 4"],
+  names: saved.names?.length >= 3 ? saved.names : ["لاعب ١", "لاعب ٢", "لاعب ٣", "لاعب ٤"],
   forgers: saved.forgers || 1,
   threshold: saved.threshold || 50,
   deck: saved.deck || "funny"
@@ -160,10 +160,10 @@ let timerId = null;
 let timerLeft = 90;
 
 function loadSaved(){
-  try{return JSON.parse(localStorage.getItem("al-muzawwir-setup") || "{}")}catch{return{}}
+  try{return JSON.parse(localStorage.getItem("fake-card-setup-v2") || "{}")}catch{return{}}
 }
 function saveSetup(){
-  try{localStorage.setItem("al-muzawwir-setup", JSON.stringify(setup))}catch{}
+  try{localStorage.setItem("fake-card-setup-v2", JSON.stringify(setup))}catch{}
 }
 function esc(s){
   return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
